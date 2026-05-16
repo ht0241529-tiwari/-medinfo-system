@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Medinfo System API",
+    "description": "Complete API collection for the Medinfo healthcare platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup (Customer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/signup", "host": ["{{base_url}}"], "path": ["auth", "signup"] },
+            "body": { "mode": "raw", "raw": "{\"name\": \"Test Customer\", \"email\": \"test@example.com\", \"password\": \"password123\", \"role\": \"customer\"}" }
+          }
+        },
+        {
+          "name": "Signup (Medical Store)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/signup", "host": ["{{base_url}}"], "path": ["auth", "signup"] },
+            "body": { "mode": "raw", "raw": "{\"name\": \"Test Pharmacy\", \"email\": \"pharmacy@example.com\", \"password\": \"password123\", \"role\": \"medical_store\"}" }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] },
+            "body": { "mode": "raw", "raw": "{\"email\": \"rahul@example.com\", \"password\": \"password123\"}" }
+          }
+        },
+        {
+          "name": "Get Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/auth/me", "host": ["{{base_url}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medicines",
+      "item": [
+        {
+          "name": "Search Medicine",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/medicines/search?name=aspirin", "host": ["{{base_url}}"], "path": ["medicines", "search"], "query": [{ "key": "name", "value": "aspirin" }] }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/medicines/categories", "host": ["{{base_url}}"], "path": ["medicines", "categories"] }
+          }
+        },
+        {
+          "name": "Get By Category",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/medicines?category=Pharmaceutical", "host": ["{{base_url}}"], "path": ["medicines"], "query": [{ "key": "category", "value": "Pharmaceutical" }] }
+          }
+        },
+        {
+          "name": "Get Medicine By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/medicines/:id", "host": ["{{base_url}}"], "path": ["medicines", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pharmacies",
+      "item": [
+        {
+          "name": "Get Nearby Pharmacies",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/pharmacies/nearby?lat=12.9716&lon=77.5946&medicine=aspirin", "host": ["{{base_url}}"], "path": ["pharmacies", "nearby"], "query": [{ "key": "lat", "value": "12.9716" }, { "key": "lon", "value": "77.5946" }, { "key": "medicine", "value": "aspirin" }] }
+          }
+        },
+        {
+          "name": "Create Pharmacy",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/pharmacies", "host": ["{{base_url}}"], "path": ["pharmacies"] },
+            "body": { "mode": "raw", "raw": "{\"name\": \"My Pharmacy\", \"address\": \"123 Main St, Bengaluru\", \"latitude\": 12.9716, \"longitude\": 77.5946, \"phone\": \"+91-9876543210\"}" }
+          }
+        },
+        {
+          "name": "Get My Pharmacy",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/pharmacies/my", "host": ["{{base_url}}"], "path": ["pharmacies", "my"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "item": [
+        {
+          "name": "Add Stock",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/stock", "host": ["{{base_url}}"], "path": ["stock"] },
+            "body": { "mode": "raw", "raw": "{\"pharmacyId\": \"PHARMACY_ID\", \"medicineId\": \"MEDICINE_ID\", \"quantity\": 50}" }
+          }
+        },
+        {
+          "name": "Get Pharmacy Stock",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/stock/pharmacy/:pharmacyId", "host": ["{{base_url}}"], "path": ["stock", "pharmacy", ":pharmacyId"] }
+          }
+        },
+        {
+          "name": "Update Stock",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/stock/:id", "host": ["{{base_url}}"], "path": ["stock", ":id"] },
+            "body": { "mode": "raw", "raw": "{\"quantity\": 25}" }
+          }
+        },
+        {
+          "name": "Delete Stock",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/stock/:id", "host": ["{{base_url}}"], "path": ["stock", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Saved Medicines",
+      "item": [
+        {
+          "name": "Get Saved",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/saved", "host": ["{{base_url}}"], "path": ["saved"] }
+          }
+        },
+        {
+          "name": "Save Medicine",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/saved", "host": ["{{base_url}}"], "path": ["saved"] },
+            "body": { "mode": "raw", "raw": "{\"medicineId\": \"MEDICINE_ID\"}" }
+          }
+        },
+        {
+          "name": "Unsave Medicine",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/saved/:id", "host": ["{{base_url}}"], "path": ["saved", ":id"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search History",
+      "item": [
+        {
+          "name": "Get History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/history", "host": ["{{base_url}}"], "path": ["history"] }
+          }
+        },
+        {
+          "name": "Clear History",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/history", "host": ["{{base_url}}"], "path": ["history"] }
+          }
+        }
+      ]
+    }
+  ]
+}

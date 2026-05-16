@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+
+
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+
+  /* Brand Identity (Unified) */
+  --color-brand-dark: #0F6E56;
+  --color-brand-primary: #1D9E75;
+  --color-brand-bg: #f7fdf9;
+  --color-brand-surface: #E1F5EE;
+  --color-brand-muted: #9FE1CB;
+  --color-brand-trust: #085041;
+  --color-brand-border: #d4ede3;
+
+  /* Patient Side Colors (Teal/Green) - Legacy Aliases */
+  --color-patient-dark: var(--color-brand-dark);
+  --color-patient-mid: var(--color-brand-primary);
+  --color-patient-light: var(--color-brand-surface);
+
+  /* Pharmacy Side Colors (Blue) - Deprecated, using Brand now */
+  --color-pharmacy-dark: #185FA5;
+  --color-pharmacy-mid: #378ADD;
+  --color-pharmacy-light: #E6F1FB;
+
+  /* Global utility colors */
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+}
+
+@layer base {
+  body {
+    background-color: #FFFFFF; /* White */
+    color: #0F172A; /* Slate 900 */
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Keep map fixes */
+.leaflet-container {
+  border-radius: 0.125rem;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.125rem !important;
+  box-shadow: none !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fadeInUp 0.5s ease forwards; }
